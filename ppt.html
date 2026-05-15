@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>当创意遇见算法</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #F26B2B;
+  --orange-light: #FF9A5C;
+  --gold: #C9A84C;
+  --gold-light: #E8CC7A;
+  --cream: #FAF6EF;
+  --warm-white: #FFFDF8;
+  --dark: #1C1814;
+  --gray: #5C5449;
+  --gray-light: #9C9082;
+  --divider: #E8DFD0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #1C1814;
+  font-family: 'Noto Sans SC', sans-serif;
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+/* ── SLIDE BASE ── */
+.slide {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+}
+
+.mgtv-logo {
+  position: absolute;
+  top: 32px;
+  right: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+.mgtv-logo-image {
+  width: 180px;
+  height: 48px;
+  object-fit: contain;
+  display: block;
+}
+
+/* ── NAV ── */
+.nav {
+  position: fixed;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 100;
+}
+.nav-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.nav-dot.active { background: var(--orange); width: 20px; border-radius: 3px; }
+
+/* ── SLIDE COUNTER ── */
+.slide-num {
+  position: absolute;
+  bottom: 32px;
+  right: 48px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 2px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-weight: 300;
+}
+.slide-num.dark { color: rgba(28,24,20,0.25); }
+
+/* ════════════════════════════════
+   SLIDE 01 — COVER
+════════════════════════════════ */
+#s1 {
+  background:
+    radial-gradient(circle at 82% 20%, rgba(242,107,43,0.18), transparent 24%),
+    radial-gradient(circle at 88% 78%, rgba(201,168,76,0.12), transparent 20%),
+    linear-gradient(135deg, #14110f 0%, #211913 42%, #17120f 100%);
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px 10vw;
+}
+
+.cover-tag {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.62);
+  font-weight: 500;
+  margin-bottom: 34px;
+  text-transform: uppercase;
+}
+
+.cover-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(48px, 6vw, 86px);
+  font-weight: 900;
+  color: var(--warm-white);
+  line-height: 1.1;
+  letter-spacing: -2px;
+  max-width: 1080px;
+  margin-bottom: 24px;
+  text-wrap: balance;
+}
+
+.cover-title em {
+  color: var(--orange);
+  font-style: normal;
+}
+
+.cover-title-note {
+  max-width: 760px;
+  font-size: 17px;
+  line-height: 1.95;
+  color: rgba(255,255,255,0.56);
+  margin-bottom: 34px;
+}
+
+.cover-sub {
+  display: block;
+  font-size: 18px;
+  color: var(--warm-white);
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  margin-bottom: 30px;
+  line-height: 1.75;
+  box-shadow: none;
+}
+
+.cover-sub::before {
+  content: "分享人";
+  display: block;
+  margin-bottom: 6px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cover-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.cover-meta-item {
+  font-size: 12px;
+  color: rgba(255,255,255,0.54);
+  letter-spacing: 1px;
+}
+
+/* 装饰大字 */
+.cover-bg-text {
+  position: absolute;
+  right: -1vw;
+  bottom: -6vh;
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(180px, 22vw, 320px);
+  font-weight: 900;
+  color: rgba(255,255,255,0.03);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -8px;
+}
+
+.cover-bg-orb {
+  position: absolute;
+  right: 10vw;
+  top: 14vh;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242,107,43,0.16), rgba(242,107,43,0.02) 58%, transparent 72%);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.cover-gridline {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 120px 120px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.3), transparent 78%);
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.cover-line {
+  position: absolute;
+  top: 0; right: 15vw;
+  width: 1px; height: 100%;
+  background: linear-gradient(180deg, transparent, rgba(201,168,76,0.2), transparent);
+}
+
+/* ════════════════════════════════
+   SLIDE 02 — DATA HOOK
+════════════════════════════════ */
+#s2 {
+  background: var(--cream);
+  justify-content: center;
+  padding: 80px 10vw;
+}
+
+.section-eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--orange);
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 26px;
+}
+
+.data-hook-grid {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.8fr) minmax(0, 1.2fr);
+  column-gap: 72px;
+  width: 100%;
+  max-width: 1220px;
+  align-items: start;
+  position: relative;
+}
+
+.data-hook-grid::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: calc(38% + 36px);
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(28,24,20,0.1), transparent);
+  pointer-events: none;
+}
+
+.data-left {
+  padding-right: 6px;
+  position: relative;
+}
+
+.data-left-panel {
+  position: relative;
+  padding: 34px 40px 30px;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top left, rgba(242,107,43,0.14), transparent 42%),
+    linear-gradient(180deg, rgba(255,255,255,0.78), rgba(255,255,255,0.56));
+  border: 1px solid rgba(242,107,43,0.1);
+  box-shadow: 0 24px 50px rgba(82, 62, 34, 0.08);
+}
+
+.big-stat {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(80px, 12vw, 160px);
+  font-weight: 900;
+  color: var(--orange);
+  line-height: 0.9;
+  letter-spacing: -4px;
+  margin-bottom: 16px;
+}
+
+.stat-label {
+  font-size: 16px;
+  color: var(--gray);
+  line-height: 1.7;
+  font-weight: 400;
+  max-width: 340px;
+}
+
+.stat-divider {
+  margin: 24px 0 20px;
+  width: 52px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--orange), rgba(242,107,43,0.08));
+}
+
+.stat-quote {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.6;
+  max-width: 430px;
+}
+
+.stat-quote span {
+  color: var(--orange);
+}
+
+.stat-mini-note {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: rgba(28,24,20,0.04);
+  color: var(--gray);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.stat-mini-note::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.stat-source {
+  font-size: 11px;
+  color: var(--gray-light);
+  margin-top: 22px;
+  letter-spacing: 1px;
+}
+
+.data-right {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+}
+
+.hook-question {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(26px, 3vw, 42px);
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.32;
+  margin-bottom: 24px;
+  max-width: 680px;
+}
+
+.hook-question em {
+  color: var(--orange);
+  font-style: normal;
+}
+
+.gap-row {
+  display: flex;
+  gap: 18px;
+  align-items: flex-end;
+  width: 100%;
+}
+
+.gap-item {
+  flex: 1;
+  max-width: none;
+}
+
+.gap-num {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.gap-num.orange { color: var(--orange); }
+.gap-num.gray { color: var(--gray-light); }
+
+.gap-desc {
+  font-size: 12px;
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+.gap-arrow {
+  font-size: 28px;
+  color: var(--divider);
+  margin-bottom: 16px;
+}
+
+.data-right-summary {
+  width: 100%;
+  min-width: 0;
+  max-width: 620px;
+}
+
+.trend-wrap {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(28,24,20,0.08);
+  width: 100%;
+  min-width: 0;
+  max-width: 720px;
+}
+
+.trend-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--gray-light);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.trend-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 158px;
+  width: 100%;
+}
+
+.trend-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding-bottom: 18px;
+  font-size: 10px;
+  color: rgba(28,24,20,0.35);
+}
+
+.trend-bars {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+  height: 100%;
+  min-width: 0;
+}
+
+.trend-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  min-width: 0;
+}
+
+.trend-bar {
+  width: 100%;
+  max-width: 86px;
+  border-radius: 18px 18px 8px 8px;
+  background: linear-gradient(180deg, rgba(242,107,43,0.92), rgba(242,107,43,0.56));
+  position: relative;
+  box-shadow: 0 10px 24px rgba(242,107,43,0.16);
+}
+
+.trend-bar.secondary {
+  background: linear-gradient(180deg, rgba(201,168,76,0.88), rgba(201,168,76,0.5));
+  box-shadow: 0 10px 24px rgba(201,168,76,0.14);
+}
+
+.trend-bar.muted {
+  background: linear-gradient(180deg, rgba(92,84,73,0.46), rgba(92,84,73,0.24));
+  box-shadow: none;
+}
+
+.trend-value {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 16px;
+  color: var(--dark);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.trend-col-label {
+  font-size: 11px;
+  color: var(--gray);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ════════════════════════════════
+   SLIDE 03 — QUESTION PAUSE
+════════════════════════════════ */
+#s3 {
+  background: var(--dark);
+  justify-content: center;
+  align-items: center;
+  padding: 80px 10vw;
+}
+
+.question-slide {
+  position: relative;
+  width: min(980px, 100%);
+  padding: 34px 0 12px;
+  overflow: hidden;
+}
+
+.question-slide::before {
+  content: none;
+}
+
+.question-kicker {
+  position: relative;
+  z-index: 1;
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: rgba(255,255,255,0.42);
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.question-main {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.question-title {
+  position: relative;
+  z-index: 1;
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(54px, 7vw, 98px);
+  font-weight: 900;
+  color: var(--warm-white);
+  line-height: 1.08;
+  letter-spacing: -2.4px;
+}
+
+.question-sub {
+  position: relative;
+  z-index: 1;
+  margin: 36px auto 0;
+  max-width: 680px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 600;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.72);
+}
+
+.question-caption {
+  position: relative;
+  z-index: 1;
+  margin-top: 22px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.38);
+  text-align: center;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.question-divider {
+  position: relative;
+  z-index: 1;
+  width: 96px;
+  height: 2px;
+  margin: 34px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.question-title em {
+  color: var(--orange);
+  font-style: normal;
+}
+
+.question-pause {
+  position: relative;
+  z-index: 1;
+  margin-top: 18px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.32);
+  letter-spacing: 8px;
+  text-transform: uppercase;
+}
+
+.question-glow {
+  position: absolute;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242,107,43,0.14), transparent 62%);
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* ════════════════════════════════
+   SLIDE 04 — TRANSITION
+════════════════════════════════ */
+#s4 {
+  background: linear-gradient(135deg, #201a16 0%, #36271d 48%, #1c1814 100%);
+  justify-content: center;
+  align-items: center;
+  padding: 80px 10vw;
+}
+
+.transition-slide {
+  width: min(1080px, 100%);
+  position: relative;
+}
+
+.transition-eyebrow {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: rgba(255,255,255,0.44);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.transition-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(26px, 3vw, 42px);
+  font-weight: 800;
+  line-height: 1.42;
+  color: var(--warm-white);
+  max-width: 760px;
+}
+
+.transition-title em {
+  color: var(--orange);
+  font-style: normal;
+}
+
+.transition-sub {
+  margin: 18px 0 0;
+  max-width: 700px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.58);
+}
+
+.transition-mark {
+  position: absolute;
+  inset: auto 50% -118px auto;
+  transform: translateX(50%);
+  font-family: 'Noto Serif SC', serif;
+  font-size: 180px;
+  line-height: 1;
+  color: rgba(255,255,255,0.04);
+  pointer-events: none;
+}
+
+.transition-outline {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.transition-card {
+  position: relative;
+  padding: 24px 22px 26px;
+  border-radius: 26px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.16);
+  overflow: hidden;
+}
+
+.transition-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), transparent 46%);
+  pointer-events: none;
+}
+
+.transition-card-index {
+  position: relative;
+  z-index: 1;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 36px;
+  line-height: 1;
+  color: rgba(201,168,76,0.38);
+  margin-bottom: 16px;
+}
+
+.transition-card-title {
+  position: relative;
+  z-index: 1;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--warm-white);
+  margin-bottom: 10px;
+}
+
+.transition-card-desc {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.52);
+}
+
+.transition-card-note {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  margin-top: 16px;
+  padding-top: 12px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.38);
+  text-transform: uppercase;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ════════════════════════════════
+   SLIDE 05 — STATEMENT
+════════════════════════════════ */
+#s5 {
+  background: var(--orange);
+  justify-content: center;
+  align-items: center;
+  padding: 80px 10vw;
+}
+
+.statement {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(28px, 4vw, 56px);
+  font-weight: 900;
+  color: var(--warm-white);
+  line-height: 1.5;
+  text-align: center;
+  max-width: 800px;
+}
+
+.statement em {
+  color: var(--dark);
+  font-style: normal;
+  background: var(--gold-light);
+  padding: 0 8px;
+  border-radius: 2px;
+}
+
+.s3-sub {
+  font-size: 16px;
+  color: rgba(255,255,255,0.65);
+  text-align: center;
+  margin-top: 32px;
+  letter-spacing: 1px;
+  font-weight: 300;
+}
+
+.s3-bg {
+  position: absolute;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 280px;
+  font-weight: 900;
+  color: rgba(255,255,255,0.06);
+  right: -40px;
+  bottom: -60px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ════════════════════════════════
+   SLIDE 06 — PART 1 TITLE
+════════════════════════════════ */
+#s6 {
+  background: var(--warm-white);
+  padding: 80px 10vw;
+  justify-content: center;
+}
+
+.part-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+.part-num {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  font-family: 'Noto Serif SC', serif;
+}
+.part-tag {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--gray-light);
+  text-transform: uppercase;
+}
+
+.part-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 900;
+  color: var(--dark);
+  line-height: 1.3;
+  max-width: 700px;
+  margin-bottom: 32px;
+}
+
+.part-title em { color: var(--orange); font-style: normal; }
+
+.part-desc {
+  font-size: 16px;
+  color: var(--gray);
+  line-height: 1.9;
+  max-width: 600px;
+  font-weight: 300;
+  border-left: 3px solid var(--gold);
+  padding-left: 20px;
+}
+
+/* 大装饰数字 */
+.part-bg-num {
+  position: absolute;
+  right: 8vw;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(160px, 22vw, 280px);
+  font-weight: 900;
+  color: rgba(242,107,43,0.06);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ════════════════════════════════
+   SLIDE 07 — CASE: 植入场景
+════════════════════════════════ */
+#s7 {
+  background: var(--dark);
+  padding: 70px 10vw;
+  justify-content: center;
+}
+
+.case-eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+
+.case-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 900;
+  color: var(--warm-white);
+  line-height: 1.4;
+  margin-bottom: 48px;
+  max-width: 640px;
+}
+
+.case-title em { color: var(--orange); font-style: normal; }
+
+.case-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  max-width: 900px;
+}
+
+.step {
+  background: rgba(255,255,255,0.04);
+  padding: 32px 28px;
+  position: relative;
+  border-top: 2px solid transparent;
+  transition: all 0.3s;
+}
+
+.step:hover {
+  background: rgba(255,255,255,0.07);
+  border-top-color: var(--orange);
+}
+
+.step-num {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: rgba(201,168,76,0.2);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.step-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--warm-white);
+  margin-bottom: 10px;
+}
+
+.step-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ════════════════════════════════
+   SLIDE 08 — 四类用户画像
+════════════════════════════════ */
+#s8 {
+  background: var(--cream);
+  padding: 70px 10vw;
+  justify-content: center;
+}
+
+.personas-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 900;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.personas-sub {
+  font-size: 14px;
+  color: var(--gray-light);
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+
+.personas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.persona {
+  background: white;
+  padding: 28px 24px;
+  border-radius: 2px;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.persona:nth-child(1) { border-bottom-color: var(--orange); }
+.persona:nth-child(2) { border-bottom-color: var(--gold); }
+.persona:nth-child(3) { border-bottom-color: #7BA05B; }
+.persona:nth-child(4) { border-bottom-color: #C05B8A; }
+
+.persona:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+
+.persona-icon {
+  font-size: 28px;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.persona-type {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gray-light);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.persona-name {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 12px;
+}
+
+.persona-desc {
+  font-size: 12px;
+  color: var(--gray);
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 16px;
+}
+
+.persona-need {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--orange);
+  padding: 6px 10px;
+  background: rgba(242,107,43,0.08);
+  border-radius: 2px;
+  display: inline-block;
+}
+
+/* ════════════════════════════════
+   SLIDE 09 — 创意匹配
+════════════════════════════════ */
+#s9 {
+  background: var(--warm-white);
+  padding: 70px 10vw;
+  justify-content: center;
+}
+
+.match-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+  max-width: 1000px;
+}
+
+.match-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 900;
+  color: var(--dark);
+}
+
+.match-product {
+  font-size: 13px;
+  color: var(--gray-light);
+  letter-spacing: 1px;
+  padding: 6px 16px;
+  border: 1px solid var(--divider);
+  border-radius: 20px;
+}
+
+.match-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 1000px;
+}
+
+.match-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 1fr;
+  gap: 2px;
+  align-items: stretch;
+}
+
+.match-persona-cell {
+  background: var(--dark);
+  padding: 20px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.match-persona-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--warm-white);
+  margin-bottom: 4px;
+}
+
+.match-persona-age {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+}
+
+.match-copy-cell {
+  background: rgba(242,107,43,0.06);
+  padding: 20px 24px;
+  border-left: 3px solid var(--orange);
+}
+
+.match-copy-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.match-copy-text {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.5;
+}
+
+.match-visual-cell {
+  background: rgba(201,168,76,0.06);
+  padding: 20px 24px;
+  border-left: 3px solid var(--gold);
+}
+
+.match-visual-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.match-visual-text {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* ════════════════════════════════
+   SLIDE 10 — CHALLENGE
+════════════════════════════════ */
+#s10 {
+  background: var(--dark);
+  padding: 70px 10vw;
+  justify-content: center;
+}
+
+.challenge-eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+.challenge-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  max-width: 900px;
+}
+
+.challenge-item {
+  position: relative;
+  padding-left: 24px;
+  border-left: 2px solid rgba(201,168,76,0.3);
+}
+
+.challenge-num {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 60px;
+  font-weight: 900;
+  color: rgba(201,168,76,0.12);
+  line-height: 1;
+  position: absolute;
+  top: -10px;
+  right: 0;
+}
+
+.challenge-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--warm-white);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.challenge-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.challenge-solution {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--orange);
+  font-weight: 500;
+}
+
+.challenge-solution::before {
+  content: '→ ';
+}
+
+/* ════════════════════════════════
+   SLIDE 11 — π型人才
+════════════════════════════════ */
+#s11 {
+  background: var(--cream);
+  padding: 70px 10vw;
+  justify-content: center;
+}
+
+.pi-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  max-width: 960px;
+  align-items: center;
+}
+
+.pi-text {}
+
+.pi-eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.pi-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 900;
+  color: var(--dark);
+  line-height: 1.3;
+  margin-bottom: 24px;
+}
+
+.pi-title em { color: var(--orange); font-style: normal; }
+
+.pi-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pi-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.pi-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.pi-item-text {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.pi-item-text strong { color: var(--dark); font-weight: 700; }
+
+/* π 视觉 */
+.pi-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pi-char {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(160px, 20vw, 240px);
+  font-weight: 900;
+  color: var(--dark);
+  line-height: 1;
+  position: relative;
+}
+
+.pi-annotations {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0; left: 0;
+}
+
+/* ════════════════════════════════
+   SLIDE 12 — CLOSING
+════════════════════════════════ */
+#s12 {
+  background: var(--dark);
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px 10vw;
+}
+
+.closing-quote {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(22px, 3.5vw, 44px);
+  font-weight: 700;
+  color: var(--warm-white);
+  line-height: 1.7;
+  max-width: 760px;
+  margin-bottom: 48px;
+}
+
+.closing-quote em {
+  color: var(--orange);
+  font-style: normal;
+}
+
+.closing-line {
+  width: 60px; height: 2px;
+  background: var(--gold);
+  margin-bottom: 24px;
+}
+
+.closing-final {
+  font-size: 16px;
+  color: var(--gold);
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.closing-bg {
+  position: absolute;
+  bottom: -20px;
+  right: 5vw;
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(100px, 16vw, 200px);
+  font-weight: 900;
+  color: rgba(201,168,76,0.05);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.closing-mango {
+  position: absolute;
+  top: 48px;
+  right: 10vw;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: rgba(255,255,255,0.2);
+  text-transform: uppercase;
+}
+
+/* ════════════════════════════════
+   TRANSITIONS
+════════════════════════════════ */
+.slide { display: none; }
+.slide.active { display: flex; }
+
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#s3.active .question-kicker {
+  animation: fadeIn 0.45s ease forwards;
+}
+
+#s3.active .question-title {
+  opacity: 0;
+  animation: fadeIn 0.7s ease forwards;
+  animation-delay: 0.08s;
+}
+
+#s3.active .question-sub {
+  opacity: 0;
+  animation: fadeIn 0.65s ease forwards;
+  animation-delay: 0.55s;
+}
+
+#s3.active .question-caption {
+  opacity: 0;
+  animation: fadeIn 0.6s ease forwards;
+  animation-delay: 0.9s;
+}
+
+#s3.active .question-divider,
+#s3.active .question-pause {
+  opacity: 0;
+  animation: fadeIn 0.55s ease forwards;
+  animation-delay: 1.15s;
+}
+
+.slide.active > * {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.slide.active > *:nth-child(2) { animation-delay: 0.08s; opacity: 0; }
+.slide.active > *:nth-child(3) { animation-delay: 0.16s; opacity: 0; }
+.slide.active > *:nth-child(4) { animation-delay: 0.24s; opacity: 0; }
+.slide.active > *:nth-child(5) { animation-delay: 0.32s; opacity: 0; }
+.slide.active > *:nth-child(6) { animation-delay: 0.40s; opacity: 0; }
+</style>
+</head>
+<body>
+
+<!-- ── SLIDE 01: COVER ── -->
+<div class="slide active" id="s1">
+  <div class="mgtv-logo"><img class="mgtv-logo-image" src="./assets/mgtv-logo.png" alt="芒果TV Logo"></div>
+  <div class="cover-gridline"></div>
+  <div class="cover-bg-orb"></div>
+  <div class="cover-tag">芒果青春 π 对 · 有趣广告人小会</div>
+  <div class="cover-title">
+    当创意遇见算法：<br>
+    <em>AI如何重塑广告新表达</em>
+  </div>
+<br>
+  <div class="cover-sub">
+    芒果AIGC内容创作平台产品负责人 张晓菡
+  </div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">芒果灵创</div>
+  </div>
+  <div class="cover-bg-text">π</div>
+  <div class="slide-num">01 / 12</div>
+</div>
+
+<!-- ── SLIDE 02: DATA HOOK ── -->
+<div class="slide" id="s2">
+  <div class="mgtv-logo light"><img class="mgtv-logo-image" src="./assets/mgtv-logo2.png" alt="芒果TV Logo"></div>
+  <div class="section-eyebrow">AI 广告已经扑面而来</div>
+  <div class="data-hook-grid">
+    <div class="data-left">
+      <div class="data-left-panel">
+        <div class="big-stat">30%</div>
+        <div class="stat-label">的数字视频广告创意<br>已由 AI 从头制作或增强</div>
+        <div class="stat-divider"></div>
+        <div class="stat-quote">
+          你每看 3 条广告<br>就有 <span>1 条</span>是 AI 做的
+        </div>
+        <div class="stat-mini-note">GenAI 正在进入广告创意的常规生产链路</div>
+      </div>
+      <div class="stat-source">来源：IAB 2025 Digital Video Ad Spend &amp; Strategy Report</div>
+    </div>
+    <div class="data-right">
+      <div class="hook-question">
+        今天，已经有<em>一半的广告主</em><br>
+        在用 AI 制作视频广告
+      </div>
+      <div class="data-right-summary">
+        <div style="font-size: 12px; letter-spacing: 2px; color: var(--gray-light); margin-bottom: 16px; text-transform: uppercase;">采用率还在继续上升</div>
+        <div class="gap-row">
+          <div class="gap-item">
+            <div class="gap-num orange">50%</div>
+            <div class="gap-desc">广告主已经在用 AI<br>制作视频广告</div>
+          </div>
+          <div class="gap-arrow">→</div>
+          <div class="gap-item">
+            <div class="gap-num gray">86%</div>
+            <div class="gap-desc">广告买家正在用或计划用 AI<br>来做广告创意</div>
+          </div>
+        </div>
+        <div style="margin-top: 14px; font-size: 12px; color: var(--orange); font-weight: 600;">AI 已经进入广告工业化生产链路 ↑</div>
+      </div>
+      <div class="trend-wrap">
+        <div class="trend-label">GenAI 广告采用趋势</div>
+        <div class="trend-chart">
+          <div class="trend-axis">
+            <span>100%</span>
+            <span>50%</span>
+            <span>0</span>
+          </div>
+          <div class="trend-bars">
+            <div class="trend-col">
+              <div class="trend-bar muted" style="height: 30%;">
+                <div class="trend-value">30%</div>
+              </div>
+              <div class="trend-col-label">已由 GenAI<br>制作或增强</div>
+            </div>
+            <div class="trend-col">
+              <div class="trend-bar secondary" style="height: 50%;">
+                <div class="trend-value">50%</div>
+              </div>
+              <div class="trend-col-label">广告主已经在用 AI<br>制作视频广告</div>
+            </div>
+            <div class="trend-col">
+              <div class="trend-bar" style="height: 86%;">
+                <div class="trend-value">86%</div>
+              </div>
+              <div class="trend-col-label">广告买家正在用<br>或计划用 AI 做创意</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num dark">02 / 12</div>
+</div>
+
+<!-- ── SLIDE 03: QUESTION PAUSE ── -->
+<div class="slide" id="s3">
+  <div class="mgtv-logo"><img class="mgtv-logo-image" src="./assets/mgtv-logo.png" alt="芒果TV Logo"></div>
+  <div class="question-slide">
+    <div class="question-glow"></div>
+    <div class="question-kicker">先停一下，问自己两个问题</div>
+    <div class="question-main">
+      <div class="question-title">
+        最近有没有哪条<br><em>真正打动过你</em>？
+      </div>
+      <div class="question-sub">
+        有没有因为一条广告<br>真的去搜过这个品牌？
+      </div>
+     
+    </div>
+    <div class="question-divider"></div>
+    <div class="question-pause">Pause For Reflection</div>
+  </div>
+  <div class="slide-num">03 / 12</div>
+</div>
+
+<!-- ── SLIDE 04: TRANSITION ── -->
+
+
+<!-- ── SLIDE 05: STATEMENT ── -->
+<div class="slide" id="s4">
+  <div class="mgtv-logo"><img class="mgtv-logo-image" src="./assets/mgtv-logo.png" alt="芒果TV Logo"></div>
+  <div class="statement">
+    广告越来越多<br>
+    但<em>打动我们的</em>越来越少<br>
+    技术越来越强<br>
+    但用户的<em>感受在下降</em>
+  </div>
+  <div class="s3-sub">广告不只是内容，它承载的是情感共鸣、文化认同，和那个微妙的“打动瞬间”</div>
+  <div class="s3-bg">？</div>
+  <div class="slide-num">04 / 12</div>
+</div>
+
+
+<div class="slide" id="s5">
+  <div class="mgtv-logo"><img class="mgtv-logo-image" src="./assets/mgtv-logo.png" alt="芒果TV Logo"></div>
+  <div class="transition-slide">
+    <div class="transition-eyebrow">不聊"AI能如何提升效率"</div>
+    <div class="transition-title">
+      当创意遇见算法<em>AI到底如何重塑广告的新表达？</em>
+    </div>
+  
+    <div class="transition-outline">
+      <div class="transition-card">
+        <div class="transition-card-index">01</div>
+        <div class="transition-card-title">从植入到生长</div>
+        <div class="transition-card-desc">
+          广告不再是内容外部的插入物，而是借助 AI 读懂内容语境之后，自然长进场景与叙事。
+        </div>
+        <div class="transition-card-note">内容共生</div>
+      </div>
+      <div class="transition-card">
+        <div class="transition-card-index">02</div>
+        <div class="transition-card-title">从大众到精准</div>
+        <div class="transition-card-desc">
+          同一内容，面向不同人群，生成不同表达。AI 让创意不再只有一个标准答案。
+        </div>
+        <div class="transition-card-note">人群定制</div>
+      </div>
+      <div class="transition-card">
+        <div class="transition-card-index">03</div>
+        <div class="transition-card-title">从观看到参与</div>
+        <div class="transition-card-desc">
+          广告不再被看，而是被"参与"， AI 把"想进去"的冲动，变成真实可参与的互动体验。
+        </div>
+        <div class="transition-card-note">能力升级</div>
+      </div>
+    </div>
+    <div class="transition-mark">?</div>
+  </div>
+  <div class="slide-num">05 / 12</div>
+</div>
+
+
+<div class="slide" id="s6">
+  <div class="part-label">
+    <div class="part-num">一</div>
+    <div class="part-tag">从植入到生长</div>
+  </div>
+  <div class="part-title">
+    让广告<em>长在内容里</em>，而不是被塞进去
+  </div>
+  <div class="part-desc">
+    AI 可以读懂一段内容的视觉基因<br>
+    然后让品牌"长进去"<br>
+    而不是打断内容的节奏
+  </div>
+  <div class="part-bg-num">一</div>
+  <div class="mgtv-logo light"><img class="mgtv-logo-image" src="./assets/mgtv-logo2.png" alt="芒果TV Logo"></div>
+  <div class="slide-num dark">06 / 12</div>
+</div>
+
+<!-- ── SLIDE 05: CASE STEPS ── -->
+<div class="slide" id="s7">
+  <div class="mgtv-logo"><img class="mgtv-logo-image" src="./assets/mgtv-logo2.png" alt="芒果TV Logo"></div>
+  <div class="case-eyebrow">案例 · 《向往的生活》× 特仑苏</div>
+  <div class="case-title">
+    蘑菇屋的早晨<br>
+    那盒牛奶，<em>本来就在那里</em>
+  </div>
+  <div class="case-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">输入三样东西</div>
+      <div class="step-desc">蘑菇屋早餐桌场景参考图 + 特仑苏产品图 + 节目视觉风格描述</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">AI 可控生成</div>
+      <div class="step-desc">自然光、木质质感、薄雾感完整复刻节目美学，产品无缝融入画面</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">两小时出片</div>
+      <div class="step-desc">不重拍，不打扰档期。用户看到的，是"节目里那盒牛奶本来就在那里"</div>
+    </div>
+  </div>
+  <div class="slide-num">07 / 12</div>
+</div>
+
+<!-- ── SLIDE 06: PERSONAS ── -->
+<div class="slide" id="s8">
+  <div class="mgtv-logo light"><img class="mgtv-logo-image" src="./assets/mgtv-logo2.png" alt="芒果TV Logo"></div>
+  <div class="section-eyebrow">第二层 · 从大众到精准</div>
+  <div class="personas-title">同一档节目，四类不同的人</div>
+  <div class="personas-sub">AI 识别用户画像，让同一内容在对的人面前说出对的话</div>
+  <div class="personas-grid">
+    <div class="persona">
+      <span class="persona-icon">💼</span>
+      <div class="persona-type">画像 01</div>
+      <div class="persona-name">都市白领</div>
+      <div class="persona-desc">25-35岁<br>解压刷剧，消费能力强<br>种草效率高</div>
+      <div class="persona-need">需要：犒劳自己</div>
+    </div>
+    <div class="persona">
+      <span class="persona-icon">🏕️</span>
+      <div class="persona-type">画像 02</div>
+      <div class="persona-name">小镇青年</div>
+      <div class="persona-desc">20-30岁<br>真实向往田园<br>愿为意义感花钱</div>
+      <div class="persona-need">需要：好好生活</div>
+    </div>
+    <div class="persona">
+      <span class="persona-icon">🏠</span>
+      <div class="persona-type">画像 03</div>
+      <div class="persona-name">家庭主力</div>
+      <div class="persona-desc">30-45岁<br>关注健康饮食<br>决策谨慎，忠诚度高</div>
+      <div class="persona-need">需要：给家人最好的</div>
+    </div>
+    <div class="persona">
+      <span class="persona-icon">⭐</span>
+      <div class="persona-type">画像 04</div>
+      <div class="persona-name">节目粉丝</div>
+      <div class="persona-desc">嘉宾驱动<br>IP 黏性强<br>社交分享意愿高</div>
+      <div class="persona-need">需要：同款感</div>
+    </div>
+  </div>
+  <div class="slide-num dark">08 / 12</div>
+</div>
+
+<!-- ── SLIDE 07: MATCH ── -->
+<div class="slide" id="s9">
+  <div class="mgtv-logo light"><img class="mgtv-logo-image" src="./assets/mgtv-logo2.png" alt="芒果TV Logo"></div>
+  <div class="match-header">
+    <div class="match-title">四套创意，同步生成</div>
+    <div class="match-product">产品：特仑苏 × 《向往的生活》</div>
+  </div>
+  <div class="match-rows">
+    <div class="match-row">
+      <div class="match-persona-cell">
+        <div class="match-persona-name">都市白领</div>
+        <div class="match-persona-age">25-35岁</div>
+      </div>
+      <div class="match-copy-cell">
+        <div class="match-copy-label">文案方向</div>
+        <div class="match-copy-text">忙了一整天，这一口是给自己的</div>
+      </div>
+      <div class="match-visual-cell">
+        <div class="match-visual-label">视觉调性</div>
+        <div class="match-visual-text">清晨窗边，精致留白，慢节奏，强调仪式感</div>
+      </div>
+    </div>
+    <div class="match-row">
+      <div class="match-persona-cell">
+        <div class="match-persona-name">小镇青年</div>
+        <div class="match-persona-age">20-30岁</div>
+      </div>
+      <div class="match-copy-cell">
+        <div class="match-copy-label">文案方向</div>
+        <div class="match-copy-text">日子过得认真一点，从早餐开始</div>
+      </div>
+      <div class="match-visual-cell">
+        <div class="match-visual-label">视觉调性</div>
+        <div class="match-visual-text">阳光厨房，自然光，真实生活质感</div>
+      </div>
+    </div>
+    <div class="match-row">
+      <div class="match-persona-cell">
+        <div class="match-persona-name">家庭主力</div>
+        <div class="match-persona-age">30-45岁</div>
+      </div>
+      <div class="match-copy-cell">
+        <div class="match-copy-label">文案方向</div>
+        <div class="match-copy-text">选好的，不用解释</div>
+      </div>
+      <div class="match-visual-cell">
+        <div class="match-visual-label">视觉调性</div>
+        <div class="match-visual-text">早餐桌，温暖色调，镜头焦点在家人</div>
+      </div>
+    </div>
+    <div class="match-row">
+      <div class="match-persona-cell">
+        <div class="match-persona-name">节目粉丝</div>
+        <div class="match-persona-age">IP 驱动</div>
+      </div>
+      <div class="match-copy-cell">
+        <div class="match-copy-label">文案方向</div>
+        <div class="match-copy-text">同款早晨，备好了</div>
+      </div>
+      <div class="match-visual-cell">
+        <div class="match-visual-label">视觉调性</div>
+        <div class="match-visual-text">节目高光场景复刻，IP 感强，直链购买</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num dark">09 / 12</div>
+</div>
+
+<!-- ── SLIDE 08: CHALLENGES ── -->
+<div class="slide" id="s10">
+  <div class="mgtv-logo"><img class="mgtv-logo-image" src="./assets/mgtv-logo2.png" alt="芒果TV Logo"></div>
+  <div class="challenge-eyebrow">真正的挑战，在工具之外</div>
+  <div class="challenge-grid">
+    <div class="challenge-item">
+      <div class="challenge-num">01</div>
+      <div class="challenge-title">路径走通了<br>但"好不好"还没标准</div>
+      <div class="challenge-desc">技术上都能实现，但谁来判断这条 AI 广告有没有文化共鸣？我们还没有一把衡量 AI 创意质量的尺子。</div>
+      <div class="challenge-solution">人来定方向，AI 来放大</div>
+    </div>
+    <div class="challenge-item">
+      <div class="challenge-num">02</div>
+      <div class="challenge-title">数据有了<br>但"人味"还差一口气</div>
+      <div class="challenge-desc">AI 能读懂用户"看了什么"，但读不懂用户"为什么哭"。共鸣不是匹配出来的，是触碰到了某个真实的人生时刻。</div>
+      <div class="challenge-solution">情感方向靠人，精准触达靠 AI</div>
+    </div>
+    <div class="challenge-item">
+      <div class="challenge-num">03</div>
+      <div class="challenge-title">广告"长进内容"了<br>但品牌主还不敢押</div>
+      <div class="challenge-desc">技术路径是通的，真正的阻力在客户端。品牌主要的是确定性，AI 给的是可能性，中间有一道信任的墙。</div>
+      <div class="challenge-solution">用真实数据替代口头承诺</div>
+    </div>
+    <div class="challenge-item">
+      <div class="challenge-num">04</div>
+      <div class="challenge-title">工具在进化<br>但协同还没跟上</div>
+      <div class="challenge-desc">技术问"模型支不支持"，创意问"用户会不会感动"，两个团队说的不是同一种语言。</div>
+      <div class="challenge-solution">建立共同的评价标准</div>
+    </div>
+  </div>
+  <div class="slide-num">10 / 12</div>
+</div>
+
+<!-- ── SLIDE 09: π TYPE ── -->
+<div class="slide" id="s11">
+  <div class="mgtv-logo light"><img class="mgtv-logo-image" src="./assets/mgtv-logo2.png" alt="芒果TV Logo"></div>
+  <div class="pi-layout">
+    <div class="pi-text">
+      <div class="pi-eyebrow">未来人才方向</div>
+      <div class="pi-title">做 <em>π 型</em> 广告人</div>
+      <div class="pi-items">
+        <div class="pi-item">
+          <div class="pi-dot" style="background: var(--gold);"></div>
+          <div class="pi-item-text"><strong>一横是广度</strong>——内容理解力、文化感知力、用户洞察力</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-dot"></div>
+          <div class="pi-item-text"><strong>一竖是专业</strong>——广告创意表达和业务判断</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-dot"></div>
+          <div class="pi-item-text"><strong>一竖是技术</strong>——真正调用 AI 工具，把想法转化为内容</div>
+        </div>
+        <div class="pi-item">
+          <div class="pi-dot" style="background: var(--gold);"></div>
+          <div class="pi-item-text">AI 带来的不只是工具升级，<strong>更是能力结构的升级</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="pi-visual">
+      <div style="position: relative; text-align: center;">
+        <div class="pi-char">π</div>
+        <div style="position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 180px; height: 4px; background: var(--gold); border-radius: 2px;"></div>
+        <div style="display: flex; justify-content: center; gap: 60px; margin-top: -12px;">
+          <div style="text-align: center;">
+            <div style="font-size: 11px; letter-spacing: 2px; color: var(--orange); text-transform: uppercase;">专业</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="font-size: 11px; letter-spacing: 2px; color: var(--orange); text-transform: uppercase;">技术</div>
+          </div>
+        </div>
+        <div style="margin-top: 8px; font-size: 11px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase;">广度</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num dark">11 / 12</div>
+</div>
+
+<!-- ── SLIDE 10: CLOSING ── -->
+<div class="slide" id="s12">
+  <div class="mgtv-logo"><img class="mgtv-logo-image" src="./assets/mgtv-logo2.png" alt="芒果TV Logo"></div>
+  <div class="closing-mango">芒果青春 π 对</div>
+  <div class="closing-quote">
+    AI 最大的价值<br>
+    不是让我们做得更快<br>
+    而是帮我们<em>看见</em><br>
+    同一个屏幕前坐着的<br>
+    是<em>完全不同的人</em>
+  </div>
+  <div class="closing-line"></div>
+  <div class="closing-final">技术是燃料，文化才是方向盘</div>
+  <div class="closing-bg">π</div>
+  <div class="slide-num">12 / 12</div>
+</div>
+
+<!-- ── NAV ── -->
+<div class="nav" id="nav"></div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const nav = document.getElementById('nav');
+let current = 0;
+
+// Build dots
+slides.forEach((_, i) => {
+  const dot = document.createElement('div');
+  dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+  dot.onclick = () => goTo(i);
+  nav.appendChild(dot);
+});
+
+function goTo(n) {
+  slides[current].classList.remove('active');
+  document.querySelectorAll('.nav-dot')[current].classList.remove('active');
+  current = n;
+  slides[current].classList.add('active');
+  document.querySelectorAll('.nav-dot')[current].classList.add('active');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+    if (current < slides.length - 1) goTo(current + 1);
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    if (current > 0) goTo(current - 1);
+  }
+});
+
+// Touch/swipe
+let tx = 0;
+document.addEventListener('touchstart', e => tx = e.touches[0].clientX);
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 50) {
+    if (dx < 0 && current < slides.length - 1) goTo(current + 1);
+    if (dx > 0 && current > 0) goTo(current - 1);
+  }
+});
+</script>
+</body>
+</html>
